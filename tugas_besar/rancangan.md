@@ -51,9 +51,9 @@ main
 | `layaniPembeli` | Mencatat pesanan, mengurangi stok, dan mencetak struk. | `Menu daftar[], int jumlah` | `void` | 2 |
 | `cariTerlaris` | Mencari indeks menu paling laku. | `const Menu daftar[], int jumlah` | `int` | 2 |
 | `rekapPenjualan` | Menampilkan jumlah terjual, omzet, dan terlaris. | `const Menu daftar[], int jumlah` | `void` | 2 |
-| `tulisLaporan` | Menulis laporan penjualan ke berkas lain. | `const Menu daftar[], int jumlah, string nama_berkas` | `void` | 3 |
-| `muatDaftar` | Memuat data dari berkas teks. | `Menu daftar[], string nama_berkas` | `int` | 3 |
-| `simpanDaftar` | Menyimpan data ke berkas teks. | `const Menu daftar[], int jumlah, string nama_berkas` | `bool` | 3 |
+| `tulisLaporan` | Menulis laporan penjualan ke berkas lain. | `const Menu daftar[], int jumlah, string nama_berkas` | `void` | 3 (Pertemuan 16) |
+| `muatDaftar` | Memuat data dari berkas teks. | `Menu daftar[], string nama_berkas` | `int` | 3 (Pertemuan 16) |
+| `simpanDaftar` | Menyimpan data ke berkas teks. | `const Menu daftar[], int jumlah, string nama_berkas` | `bool` | 3 (Pertemuan 16) |
 
 ## 5. Rencana tahap
 

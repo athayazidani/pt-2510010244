@@ -1,0 +1,5 @@
+12000 18 2 Espresso
+15000 20 0 Americano
+18000 26 4 Kopi Susu Gula Aren
+22000 15 0 Cappuccino
+23000 10 0 Matcha Latte

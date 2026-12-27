@@ -1,5 +1,6 @@
 // kopi.cpp: kasir kedai kopi dengan struk dan rekap penjualan.
 #include <cstdlib>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -181,26 +182,53 @@ void rekapPenjualan(const Menu daftar[], int jumlah) {
     }
 }
 
-// Tahap 3: masih stub.
+// Fitur tambahan dan berkas (Pertemuan 16)
 void tulisLaporan(const Menu daftar[], int jumlah, string nama_berkas) {
-    (void)daftar;
-    (void)jumlah;
-    (void)nama_berkas;
-    cout << "[belum dirinci] tulisLaporan\n";
+    ofstream keluar(nama_berkas);
+    if (!keluar.is_open()) {
+        cout << "Laporan gagal dibuat.\n";
+        return;
+    }
+    for (int i = 0; i < jumlah; i++) {
+        keluar << daftar[i].nama << ": terjual " << daftar[i].terjual << ", sisa " << daftar[i].stok << "\n";
+    }
+    int p = cariTerlaris(daftar, jumlah);
+    if (p != -1) {
+        keluar << "Terlaris: " << daftar[p].nama << "\n";
+    }
+    cout << "Laporan ditulis ke " << nama_berkas << ".\n";
 }
 
-// Tahap 3: masih stub.
+// Format baris: harga stok terjual nama
 int muatDaftar(Menu daftar[], string nama_berkas) {
-    (void)daftar;
-    (void)nama_berkas;
-    return 0;
+    ifstream masuk(nama_berkas);
+    if (!masuk.is_open()) {
+        return 0;
+    }
+    int jumlah = 0;
+    string baris;
+    while (jumlah < MAKS && getline(masuk, baris)) {
+        istringstream pecah(baris);
+        Menu m;
+        if (pecah >> m.harga >> m.stok >> m.terjual && getline(pecah >> ws, m.nama)
+            && m.harga > 0 && m.stok >= 0 && m.terjual >= 0) {
+            daftar[jumlah] = m;
+            jumlah++;
+        } else {
+            cout << "Baris rusak dilewati: " << baris << "\n";
+        }
+    }
+    return jumlah;
 }
 
-// Tahap 3: masih stub.
 bool simpanDaftar(const Menu daftar[], int jumlah, string nama_berkas) {
-    (void)daftar;
-    (void)jumlah;
-    (void)nama_berkas;
-    cout << "[belum dirinci] simpanDaftar\n";
-    return false;
+    ofstream keluar(nama_berkas);
+    if (!keluar.is_open()) {
+        return false;
+    }
+    for (int i = 0; i < jumlah; i++) {
+        keluar << daftar[i].harga << ' ' << daftar[i].stok << ' ' << daftar[i].terjual << ' '
+               << daftar[i].nama << '\n';
+    }
+    return true;
 }
